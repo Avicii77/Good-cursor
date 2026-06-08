@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "GazeAI",
+  "version": "0.3.1",
+  "description": "시선이 닿는 순간 AI가 설명합니다",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib/token.js", "lib/tooltip.js", "lib/dwell.js", "content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 280px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #e8e8e8;
+    }
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    /* 토글 스위치 */
+    .toggle-wrap { display: flex; align-items: center; gap: 7px; }
+    .toggle-label { font-size: 11px; color: #555; font-weight: 400; }
+    .toggle {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #333;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      top: 3px;
+      background: #666;
+      border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .toggle input:checked + .toggle-slider { background: #1a3a6e; }
+    .toggle input:checked + .toggle-slider::before {
+      transform: translateX(16px);
+      background: #7c9fff;
+    }
+    label {
+      font-size: 12px;
+      color: #888;
+      display: block;
+      margin-bottom: 6px;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 6px;
+      color: #e8e8e8;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus { border-color: #555; }
+    #save {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #save:hover { background: #1d4ed8; }
+    .status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #22c55e;
+      text-align: center;
+      min-height: 16px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid #222;
+      margin: 14px 0;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .setting-label { font-size: 12px; color: #aaa; }
+    .setting-value { font-size: 12px; color: #e8e8e8; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #2563eb;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+  </style>
+</head>
+<body>
+  <h2>
+    ⚡ GazeAI
+    <div class="toggle-wrap">
+      <span class="toggle-label" id="toggleLabel">꺼짐</span>
+      <label class="toggle">
+        <input type="checkbox" id="enabledToggle">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </h2>
+
+  <label>Groq API Key</label>
+  <input type="password" id="apiKey" placeholder="gsk_..." />
+  <button id="save">저장</button>
+  <div class="status" id="status"></div>
+
+  <hr class="divider">
+
+  <div class="setting-row">
+    <span class="setting-label">호버 대기 시간</span>
+    <span class="setting-value"><span id="dwellLabel">1.5</span>초</span>
+  </div>
+  <input type="range" id="dwell" min="500" max="3000" step="100" value="1500">
+
+  <hr class="divider">
+
+  <div style="text-align:center">
+    <button id="statsBtn" style="background:none;border:none;color:#555;font-size:12px;cursor:pointer;padding:4px 8px;border-radius:4px">
+      📊 내 통계 보기
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
